@@ -82,4 +82,19 @@ public class BookService {
 		}
 		throw new BookNotFoundException("Not updated");
 	}
+	
+	//DELETE BOOK BY ID
+	public ResponseEntity<ResponseStructure<String>> deleteById(int id){
+		ResponseStructure<String> structure = new ResponseStructure<String>();
+		Optional<Books> recBook = bookDao.getBookById(id);
+		if(recBook.isPresent()) {
+			bookDao.deleteById(id);
+			structure.setMessage("Book Delete By ID");
+			structure.setData("Delete Successfully");
+			structure.setStatusCode(HttpStatus.NO_CONTENT.value());
+			
+			return new ResponseEntity<ResponseStructure<String>> (structure, HttpStatus.NO_CONTENT);
+		}
+		throw new BookNotFoundException("Book Not found Exception");
+	}
 }
