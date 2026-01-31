@@ -12,7 +12,7 @@ import jakarta.persistence.Id;
 public class Books {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private long id;
+	private Long id;
 	@Column(nullable = false)
 	private String title;
 	@Column(nullable = false)
@@ -29,7 +29,7 @@ public class Books {
 	private int totalCopies;
 	@Column(nullable = false)
 	private int availableCopies;
-	public Books(long id, String title, String author, String publisher, String category, String isbn,
+	public Books(Long id, String title, String author, String publisher, String category, String isbn,
 			LocalDateTime publisedDate, int totalCopies, int availableCopies) {
 		super();
 		this.id = id;
@@ -45,10 +45,10 @@ public class Books {
 	public Books() {
 		super();
 	}
-	public long getId() {
+	public Long getId() {
 		return id;
 	}
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 	public String getTitle() {

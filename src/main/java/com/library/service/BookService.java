@@ -95,6 +95,6 @@ public class BookService {
 			
 			return new ResponseEntity<ResponseStructure<String>> (structure, HttpStatus.NO_CONTENT);
 		}
-		throw new BookNotFoundException("Book Not found Exception");
+		throw new BookNotFoundException("Book Not found Exception with your ID : " +id);
 	}
 }
